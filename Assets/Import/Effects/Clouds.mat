@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Clouds
+  m_Shader: {fileID: -6465566751694194690, guid: 72487e6cc20548b40a6623b4b7350061, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 1
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - Base_Speed: 20
+    - Base_Strength: 2
+    - Curvature_radius: 719.7
+    - Emission_strength: 3.77
+    - Fade_depth: 546.56
+    - Fresnel: 1
+    - Fresnel_Opacity: 1
+    - Fresnel_Power: 8
+    - Gradient_Noise: 0.001
+    - Height: 44.7
+    - Noise_Edge_1: -1
+    - Noise_Edge_2: 2
+    - Noise_Power: 2
+    - Scale_Noise: 0.02
+    - Speed: 20
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    m_Colors:
+    - Color_Base: {r: 0.976886, g: 1, b: 0.8352941, a: 0}
+    - Color_Peak: {r: 0.8469206, g: 0.9811321, b: 0.95941097, a: 0}
+    - Color_Valey: {r: 0.99253833, g: 1, b: 0.8915094, a: 0}
+    - Remap: {r: 0, g: 1, b: -0.3, a: 2.7}
+    - Rotate_Projection: {r: 1, g: 0, b: 0, a: 90}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!114 &1460711732716748893
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 10
