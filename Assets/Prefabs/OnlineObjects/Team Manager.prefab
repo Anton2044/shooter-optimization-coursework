@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5256089460376913251
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8309147318740373940}
+  - component: {fileID: 3194847142286123960}
+  - component: {fileID: 8118368416578287583}
+  m_Layer: 0
+  m_Name: Team Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8309147318740373940
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5256089460376913251}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3194847142286123960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5256089460376913251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81217542e0fe6e4478e15460770536ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  teamSkins:
+  - {fileID: 1626702112042497651, guid: 8db1c916eaddf344f99430495b77996b, type: 3}
+  - {fileID: 1626702112042497651, guid: a03ccc7233e9788458998c8ccdcca438, type: 3}
+  - {fileID: 1626702112042497651, guid: 214fa41f06c1b4a4fac20891a5583a8e, type: 3}
+  - {fileID: 4479052857772755202, guid: 2f5e806fe4ff3c0438e0c6482db548f4, type: 3}
+  - {fileID: 1626702112042497651, guid: ef9d1f91011cb0c4dbfcf1a9e043d9e8, type: 3}
+  - {fileID: 1626702112042497651, guid: cdd30709465ed4342b6a12e32bafb49a, type: 3}
+  teamIcons:
+  - {fileID: 21300000, guid: f36df3056c3f6c641a273d36dd551b6a, type: 3}
+  - {fileID: 21300000, guid: aa6437dd81057f84c83d780e9e527168, type: 3}
+--- !u!114 &8118368416578287583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5256089460376913251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneId: 0
+  _assetId: 1095765043
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0

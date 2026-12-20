@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1259965001298566369
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2826250129813698565}
+  - component: {fileID: 3037396467438557711}
+  m_Layer: 0
+  m_Name: NetworkManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2826250129813698565
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1259965001298566369}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -1.559, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3037396467438557711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1259965001298566369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aab4c8111b7c411b9b92cf3dbc5bd4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dontDestroyOnLoad: 1
+  runInBackground: 1
+  headlessStartMode: 1
+  editorAutoStart: 1
+  sendRate: 60
+  autoStartServerBuild: 0
+  autoConnectClientBuild: 0
+  offlineScene: 
+  onlineScene: 
+  transport: {fileID: 0}
+  networkAddress: localhost
+  maxConnections: 100
+  disconnectInactiveConnections: 0
+  disconnectInactiveTimeout: 60
+  authenticator: {fileID: 0}
+  playerPrefab: {fileID: 7979480388178945877, guid: f147f960ca441f843a42db59d4f1ac1a,
+    type: 3}
+  autoCreatePlayer: 0
+  playerSpawnMethod: 0
+  spawnPrefabs:
+  - {fileID: 1993617670891545058, guid: bef4f5e721d7e5a4eab53b959ea69833, type: 3}
+  - {fileID: 7154673819276326710, guid: f1fbccf82dd77584ab4a2c32f4c43fe6, type: 3}
+  - {fileID: 3104576746378002933, guid: 6fb4e828604377b428c9cd06aaa4b9bf, type: 3}
+  - {fileID: 7665923685277918649, guid: faa1a5ff5c8691c42b6f558754121507, type: 3}
+  - {fileID: 1749711466261883361, guid: 7c83df615b8c6cf4487e137a34ab9093, type: 3}
+  - {fileID: 6098833251261701019, guid: 2c89f65e34e48eb40901901b362fce0d, type: 3}
+  - {fileID: 611023360747858056, guid: 4f1b916d906483d468ee54efb172fd0e, type: 3}
+  - {fileID: 4940979994257934145, guid: abfe6f5d8f31bab408d7502417f88e99, type: 3}
+  - {fileID: 7966005653767429502, guid: adff2c61b1802494d9d1dd1b8e586360, type: 3}
+  - {fileID: 2126097088495432198, guid: 05f6bcd621df74646bdd8e9e6509f129, type: 3}
+  - {fileID: 5449068049488920444, guid: 282100c03ef2a9443bf5b1ce116a086e, type: 3}
+  - {fileID: 7720071411027010940, guid: f0aad9ad96f178e4f9d2f8426d4cd417, type: 3}
+  - {fileID: 7720071411027010940, guid: 24a2cdf7c7160794ebedfe74c4c6f70a, type: 3}
+  - {fileID: 5951653063188173179, guid: 2d95d2906116a8141ac48abd1945153f, type: 3}
+  - {fileID: 8226412109003906603, guid: f35b1378eb6bce34eb05e4a32e70cdf8, type: 3}
+  - {fileID: 957952498641504666, guid: 56df1b121ac438f4c85c748c7fa1b3b9, type: 3}
+  - {fileID: 8226412109003906603, guid: 72b385873cc49554fb06ed0fcea998d6, type: 3}
+  - {fileID: 7224487530105764804, guid: bc8a819c3d22ac84d8006a71e44496cf, type: 3}
+  - {fileID: 611023360747858056, guid: 4c7f68fe16449584cb71b2db157fd206, type: 3}
+  - {fileID: 214827447369387956, guid: 6e87956451a73794bbad97e56b55af9d, type: 3}
+  exceptionsDisconnect: 1
+  snapshotSettings:
+    bufferTimeMultiplier: 2
+    bufferLimit: 32
+    catchupNegativeThreshold: -1
+    catchupPositiveThreshold: 1
+    catchupSpeed: 0.019999999552965164
+    slowdownSpeed: 0.03999999910593033
+    driftEmaDuration: 1
+    dynamicAdjustment: 1
+    dynamicAdjustmentTolerance: 1
+    deliveryTimeEmaDuration: 2
+  evaluationMethod: 0
+  evaluationInterval: 3
+  timeInterpolationGui: 0
