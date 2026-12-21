@@ -5,7 +5,7 @@ using Mirror;
 using Unity.Cinemachine;
 using UnityEngine.Audio;
 
-public class FakeGun : NetworkBehaviour
+public class FakeGun : MonoBehaviour
 {
     [SerializeField] public PlayerScript Player;
     [SerializeField] public GameObject BoomTarget;

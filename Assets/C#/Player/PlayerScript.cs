@@ -360,7 +360,7 @@ public class PlayerScript : NetworkBehaviour
         invisibleLayer = LayerMask.NameToLayer(invisibleLayerName);
         if (invisibleLayer == -1)
         {
-            Debug.LogError("Layer \"" + invisibleLayerName + "\" not found!");
+            //Debug.LogError("Layer \"" + invisibleLayerName + "\" not found!");
         }
     }
 
@@ -369,7 +369,7 @@ public class PlayerScript : NetworkBehaviour
         if (Mathf.Abs(characterController.height - standingHeight) > 0.01f ||
             Vector3.Distance(characterController.center, standingCenter) > 0.01f)
         {
-            Debug.LogWarning("Начальные значения высоты/центра в скрипте PlayerCrouch отличаются от значений CharacterController. Используются значения из CharacterController.");
+            //Debug.LogWarning("Начальные значения высоты/центра в скрипте PlayerCrouch отличаются от значений CharacterController. Используются значения из CharacterController.");
             standingHeight = characterController.height;
             standingCenter = characterController.center;
         }
@@ -2006,18 +2006,18 @@ public class PlayerScript : NetworkBehaviour
 
             if (mainWeaponUI == null || secondWeaponUI == null || classGadgetUI == null)
             {
-                Debug.LogError("OnWeaponIndexChanged: Один из UI компонентов is null!");
+                //Debug.LogError("OnWeaponIndexChanged: Один из UI компонентов is null!");
                 return;
             }
             StartCoroutine(ActivateWeapon(currentWeapon?.aiming?.weaponSway?.gameObject, mainWeapon, mainActiveWeapon.gun?.animatorGun, mainActiveWeapon.gun?.animatorHands, newValue, true));
-            Debug.Log("OnWeaponIndexChanged: Запущена корутина ActivateWeapon для основного оружия");
+            //Debug.Log("OnWeaponIndexChanged: Запущена корутина ActivateWeapon для основного оружия");
 
             SkinnedMeshRenderer previousSkin = playerHands?.GetComponent<SkinnedMeshRenderer>();
             if (mainActiveWeapon.GetComponent<GunComponent>()?.gun?.HandsMesh != null)
             {
                 playerHands = mainActiveWeapon.GetComponent<GunComponent>().gun.HandsMesh.GetComponent<SkinnedMeshRenderer>();
                 ChangeHandsSkin(previousSkin);
-                Debug.Log("OnWeaponIndexChanged: Скин рук изменён");
+                //Debug.Log("OnWeaponIndexChanged: Скин рук изменён");
             }
 
             mainWeaponUI.HolderPressed();
@@ -2037,18 +2037,18 @@ public class PlayerScript : NetworkBehaviour
 
             if (mainWeaponUI == null || secondWeaponUI == null || classGadgetUI == null)
             {
-                Debug.LogError("OnWeaponIndexChanged: Один из UI компонентов is null!");
+                //Debug.LogError("OnWeaponIndexChanged: Один из UI компонентов is null!");
                 return;
             }
             StartCoroutine(ActivateWeapon(currentWeapon?.aiming?.weaponSway?.gameObject, secondWeapon, secondActiveWeapon.gun?.animatorGun, secondActiveWeapon.gun?.animatorHands, newValue, true));
-            Debug.Log("OnWeaponIndexChanged: Запущена корутина ActivateWeapon для второго оружия");
+            //Debug.Log("OnWeaponIndexChanged: Запущена корутина ActivateWeapon для второго оружия");
 
             SkinnedMeshRenderer previousSkin = playerHands?.GetComponent<SkinnedMeshRenderer>();
             if (secondActiveWeapon.GetComponent<GunComponent>()?.gun?.HandsMesh != null)
             {
                 playerHands = secondActiveWeapon.GetComponent<GunComponent>().gun.HandsMesh.GetComponent<SkinnedMeshRenderer>();
                 ChangeHandsSkin(previousSkin);
-                Debug.Log("OnWeaponIndexChanged: Скин рук изменён");
+                //Debug.Log("OnWeaponIndexChanged: Скин рук изменён");
             }
 
             mainWeaponUI.HolderUnpressed();
@@ -2070,11 +2070,11 @@ public class PlayerScript : NetworkBehaviour
 
                 if (mainWeaponUI == null || secondWeaponUI == null || classGadgetUI == null)
                 {
-                    Debug.LogError("OnWeaponIndexChanged: Один из UI компонентов is null!");
+                    //Debug.LogError("OnWeaponIndexChanged: Один из UI компонентов is null!");
                     return;
                 }
                 StartCoroutine(ActivateWeapon(currentWeapon?.aiming?.weaponSway?.gameObject, classGadget, activeClassGadget.gun?.animatorGun, activeClassGadget.gun?.animatorHands, newValue, true));
-                Debug.Log("OnWeaponIndexChanged: Запущена корутина ActivateWeapon для гаджета (оружие)");
+                //Debug.Log("OnWeaponIndexChanged: Запущена корутина ActivateWeapon для гаджета (оружие)");
 
                 SkinnedMeshRenderer previousSkin = playerHands?.GetComponent<SkinnedMeshRenderer>();
                 if (activeClassGadget.GetComponent<GunComponent>()?.gun?.HandsMesh != null)
@@ -2104,18 +2104,18 @@ public class PlayerScript : NetworkBehaviour
 
                     if (mainWeaponUI == null || secondWeaponUI == null || classGadgetUI == null)
                     {
-                        Debug.LogError("OnWeaponIndexChanged: Один из UI компонентов is null!");
+                        //Debug.LogError("OnWeaponIndexChanged: Один из UI компонентов is null!");
                         return;
                     }
                     StartCoroutine(UseGadget(currentWeapon?.aiming?.weaponSway?.gameObject, classGadget, activeClassGadget.gun?.animatorGun, activeClassGadget.gun?.animatorHands, newValue));
-                    Debug.Log("OnWeaponIndexChanged: Запущена корутина UseGadget");
+                    //Debug.Log("OnWeaponIndexChanged: Запущена корутина UseGadget");
 
                     SkinnedMeshRenderer previousSkin = playerHands?.GetComponent<SkinnedMeshRenderer>();
                     if (activeClassGadget.GetComponent<GunComponent>()?.gun?.HandsMesh != null)
                     {
                         playerHands = activeClassGadget.GetComponent<GunComponent>().gun.HandsMesh.GetComponent<SkinnedMeshRenderer>();
                         ChangeHandsSkin(previousSkin);
-                        Debug.Log("OnWeaponIndexChanged: Скин рук изменён");
+                        //Debug.Log("OnWeaponIndexChanged: Скин рук изменён");
                     }
 
                     mainWeaponUI.HolderUnpressed();
@@ -2243,7 +2243,7 @@ public class PlayerScript : NetworkBehaviour
     private void CmdUpdateCurrentWeapon(int weaponIndex)
     {
         // Логика обновления currentWeapon на сервере остается прежней
-        Debug.Log($"CmdUpdateCurrentWeapon: Сервер обновляет currentWeapon для индекса {weaponIndex}");
+        //Debug.Log($"CmdUpdateCurrentWeapon: Сервер обновляет currentWeapon для индекса {weaponIndex}");
         switch (weaponIndex)
         {
             case 0:
@@ -2256,7 +2256,7 @@ public class PlayerScript : NetworkBehaviour
                 if (activeClassGadget?.gun != null) currentWeapon = activeClassGadget.gun;
                 break;
             default:
-                Debug.LogError($"CmdUpdateCurrentWeapon: Неизвестный индекс {weaponIndex}");
+                //Debug.LogError($"CmdUpdateCurrentWeapon: Неизвестный индекс {weaponIndex}");
                 return;
         }
 
@@ -2279,7 +2279,7 @@ public class PlayerScript : NetworkBehaviour
         // Логика обновления currentWeapon на клиенте остается прежней
         if (true) // Избегаем двойного вызова на хосте
         {
-            Debug.Log($"RpcUpdateCurrentWeapon: Клиент обновляет currentWeapon для индекса {weaponIndex}");
+            //Debug.Log($"RpcUpdateCurrentWeapon: Клиент обновляет currentWeapon для индекса {weaponIndex}");
             switch (weaponIndex)
             {
                 case 0:
@@ -2348,7 +2348,7 @@ public class PlayerScript : NetworkBehaviour
         GameObject oldWeapon = PersonActiveWeapon.gameObject;
         PersonActiveWeapon.gameObject.SetActive(false);
         GameObject weaponGlobalPrefab = Resources.Load<GameObject>(currentWeapon.name + "/" + currentWeapon.name + "_Global");
-        Debug.Log(currentWeapon.name + "/" + currentWeapon.name + "_Global");
+        //Debug.Log(currentWeapon.name + "/" + currentWeapon.name + "_Global");
         if (weaponGlobalPrefab != null)
         {
             GunComponentGlobal gunComponentGlobal = weaponGlobalPrefab.GetComponent<GunComponentGlobal>();
