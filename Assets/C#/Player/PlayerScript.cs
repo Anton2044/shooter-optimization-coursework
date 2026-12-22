@@ -27,7 +27,8 @@ public class PlayerScript : NetworkBehaviour
     [SyncVar] public int invisibleLayer; // Кешируем номер слоя
     [SerializeField] private string invisibleLayerName = "Invisible";
     public int localPlayerTeamIndex;
-
+    public string CachedName { get; private set; }
+    private Collider[] cachedPlayerColliders;
     // =================================================================================================
     // 2. HEALTH & STATUS (Здоровье, Смерть, Состояния)
     // =================================================================================================
@@ -220,6 +221,12 @@ public class PlayerScript : NetworkBehaviour
     [SyncVar(hook = nameof(OnWeaponIndexChanged))] public int currentWeaponIndex = 0;
     [SyncVar] public bool isAbleToShot;
     [SerializeField] public FakeGun fakeWeapon;
+    private static readonly Dictionary<string, GameObject> s_WeaponPrefabCache = new Dictionary<string, GameObject>();
+
+    // Индивидуальные кэши заспавненных пушек конкретного игрока
+    private readonly Dictionary<string, GunComponent> cachedLocalWeapons = new Dictionary<string, GunComponent>();
+    private readonly Dictionary<string, GameObject> cachedGlobalWeapons = new Dictionary<string, GameObject>();
+
 
     [Header("Active References")]
     [SerializeField] public GameObject mainWeapon;
@@ -340,6 +347,7 @@ public class PlayerScript : NetworkBehaviour
     [SerializeField] public Transform legs_effects_targer;
     public GameObject landing_effect;
     public GameObject sliding_effect;
+    private readonly List<GameObject> landingEffectPool = new List<GameObject>();
     private bool wasGroundedLastFrame;
     private float fallSpeed;
 
@@ -366,6 +374,8 @@ public class PlayerScript : NetworkBehaviour
 
     void Start()
     {
+        cachedPlayerColliders = GetComponentsInChildren<Collider>();
+
         if (Mathf.Abs(characterController.height - standingHeight) > 0.01f ||
             Vector3.Distance(characterController.center, standingCenter) > 0.01f)
         {
@@ -400,6 +410,22 @@ public class PlayerScript : NetworkBehaviour
         }
     }
 
+    private static GameObject LoadWeaponPrefabCached(string resourcePath)
+    {
+        if (!s_WeaponPrefabCache.TryGetValue(resourcePath, out GameObject prefab) || prefab == null)
+        {
+            prefab = Resources.Load<GameObject>(resourcePath);
+            if (prefab != null)
+                s_WeaponPrefabCache[resourcePath] = prefab;
+        }
+        return prefab;
+    }
+
+    // Вызывать при выходе из матча / смене сцены (например, в OnDestroy сетевого менеджера)
+    public static void ClearWeaponPrefabCache()
+    {
+        s_WeaponPrefabCache.Clear();
+    }
     void UpdateOutlines()
     {
         /*// Только на клиенте и только для локального игрока
@@ -598,41 +624,24 @@ public class PlayerScript : NetworkBehaviour
 
     public void ChangeBodySkin(SkinnedMeshRenderer newSkin)
     {
-        if (newSkin != null && newSkin.sharedMesh != null && newSkin.sharedMaterials != null)
-        {
-            playerSkin.sharedMesh = newSkin.sharedMesh;
-            Material[] newMaterials = new Material[newSkin.sharedMaterials.Length];
-            for (int i = 0; i < newSkin.sharedMaterials.Length; i++)
-            {
-                newMaterials[i] = new Material(newSkin.sharedMaterials[i]);
-            }
-            playerSkin.materials = newMaterials;
-        }
-        else
-        {
-            Debug.LogError("Новый меш или материалы скина равны null");
-        }
+        if (newSkin == null || newSkin.sharedMesh == null)
+            return;
+
+        playerSkin.sharedMesh = newSkin.sharedMesh;
+        playerSkin.sharedMaterials = newSkin.sharedMaterials;
     }
     public void ChangeHandsSkin(SkinnedMeshRenderer newSkin)
     {
-        if (newSkin != null && newSkin.sharedMesh != null && newSkin.sharedMaterials != null)
-        {
-            playerHands.sharedMesh = newSkin.sharedMesh;
-            Material[] newMaterials = new Material[newSkin.sharedMaterials.Length];
-            for (int i = 0; i < newSkin.sharedMaterials.Length; i++)
-            {
-                newMaterials[i] = new Material(newSkin.sharedMaterials[i]);
-            }
-            playerHands.materials = newMaterials;
+        if (newSkin == null || newSkin.sharedMesh == null)
+            return;
 
-            playerHandsGranate.sharedMesh = newSkin.sharedMesh;
-            Material[] newMaterialsGranate = new Material[newSkin.sharedMaterials.Length];
-            for (int i = 0; i < newSkin.sharedMaterials.Length; i++)
-            {
-                newMaterialsGranate[i] = new Material(newSkin.sharedMaterials[i]);
-            }
-            playerHandsGranate.materials = newMaterialsGranate;
-        }
+        Material[] materials = newSkin.sharedMaterials;
+
+        playerHands.sharedMesh = newSkin.sharedMesh;
+        playerHands.sharedMaterials = materials;
+
+        playerHandsGranate.sharedMesh = newSkin.sharedMesh;
+        playerHandsGranate.sharedMaterials = materials;
     }
 
     [Command(requiresAuthority = false)]
@@ -1478,7 +1487,7 @@ public class PlayerScript : NetworkBehaviour
         // 2. ВАЖНО: Настраиваем игнорирование коллизий ДЛЯ СЕРВЕРА прямо сейчас
         // Это защитит Хоста мгновенно
         Collider bulletCollider = currentBullet.GetComponent<Collider>();
-        Collider[] myColliders = GetComponentsInChildren<Collider>(); // Все коллайдеры стрелка
+        Collider[] myColliders = cachedPlayerColliders;
 
         foreach (var myCol in myColliders)
         {
@@ -1504,7 +1513,7 @@ public class PlayerScript : NetworkBehaviour
             FakeBullet bulletComponent = currentBullet.GetComponent<FakeBullet>();
 
             Collider bulletCollider = currentBullet.GetComponent<Collider>();
-            Collider[] myColliders = GetComponentsInChildren<Collider>(); // Все коллайдеры стрелка
+            Collider[] myColliders = cachedPlayerColliders;
 
             foreach (var myCol in myColliders)
             {
@@ -2345,22 +2354,29 @@ public class PlayerScript : NetworkBehaviour
 
     public void ChangeGlobalWeapon()
     {
-        GameObject oldWeapon = PersonActiveWeapon.gameObject;
-        PersonActiveWeapon.gameObject.SetActive(false);
-        GameObject weaponGlobalPrefab = Resources.Load<GameObject>(currentWeapon.name + "/" + currentWeapon.name + "_Global");
-        //Debug.Log(currentWeapon.name + "/" + currentWeapon.name + "_Global");
-        if (weaponGlobalPrefab != null)
+        string globalKey = currentWeapon.name; // или mainActiveWeapon.gun.name
+        if (PersonActiveWeapon != null)
+            PersonActiveWeapon.gameObject.SetActive(false);
+
+        if (!cachedGlobalWeapons.TryGetValue(globalKey, out GameObject globalGun) || globalGun == null)
         {
-            GunComponentGlobal gunComponentGlobal = weaponGlobalPrefab.GetComponent<GunComponentGlobal>();
-            playerPerson.BodySpine.GetComponent<Animator>().runtimeAnimatorController = gunComponentGlobal.armsAnimation.runtimeAnimatorController;
-            playerPerson.BodySpine.GetComponent<Animator>().SetTrigger("Start");
-            GameObject globalGun = Instantiate(gunComponentGlobal.FakeGun, playerPerson.gunHolder);
-            if (isLocalPlayer)
+            GameObject weaponGlobalPrefab = LoadWeaponPrefabCached(globalKey + "/" + globalKey + "_Global");
+            if (weaponGlobalPrefab != null)
             {
-                SetLayerRecursively(globalGun, invisibleLayer);
+                GunComponentGlobal gunComp = weaponGlobalPrefab.GetComponent<GunComponentGlobal>();
+                globalGun = Instantiate(gunComp.FakeGun, playerPerson.gunHolder);
+                if (isLocalPlayer) SetLayerRecursively(globalGun, invisibleLayer);
+                cachedGlobalWeapons[globalKey] = globalGun;
             }
-            Destroy(oldWeapon);
-            fakeWeapon = gunComponentGlobal.FakeGun.GetComponent<FakeGun>();
+        }
+        else
+        {
+            globalGun.SetActive(true);
+        }
+
+        if (globalGun != null)
+        {
+            fakeWeapon = globalGun.GetComponent<FakeGun>(); // Берём с инстанса, а не с префаба!
             PersonActiveWeapon = globalGun.GetComponent<Animator>();
         }
     }
@@ -2420,7 +2436,7 @@ public class PlayerScript : NetworkBehaviour
         GameObject granateInstance = Instantiate(granate, granateInstantiatePosition.position, granateInstantiatePosition.rotation);
 
         Collider bulletCollider = granateInstance.GetComponent<Collider>();
-        Collider[] myColliders = GetComponentsInChildren<Collider>(); // Все коллайдеры стрелка
+        Collider[] myColliders = cachedPlayerColliders;
 
         foreach (var myCol in myColliders)
         {
@@ -3118,15 +3134,69 @@ public class PlayerScript : NetworkBehaviour
         {
             if (fallSpeed < -11f)
             {
-                GameObject effect = Instantiate(landing_effect, legs_effects_targer.transform.position, legs_effects_targer.transform.rotation);
-
-                Destroy(effect, 2f);
+                PlayLandingEffect();
             }
         }
 
         wasGroundedLastFrame = characterController.isGrounded;
     }
+    private void PlayLandingEffect()
+    {
+        if (landing_effect == null || legs_effects_targer == null)
+            return;
 
+        GameObject effect = null;
+
+        for (int i = landingEffectPool.Count - 1; i >= 0; i--)
+        {
+            GameObject pooledEffect = landingEffectPool[i];
+
+            // Если объект был уничтожен — удаляем его из списка
+            if (pooledEffect == null)
+            {
+                landingEffectPool.RemoveAt(i);
+                continue;
+            }
+
+            // Если объект выключен — используем повторно
+            if (!pooledEffect.activeInHierarchy)
+            {
+                effect = pooledEffect;
+                break;
+            }
+        }
+
+        // Если свободного нет — создаём новый
+        if (effect == null)
+        {
+            effect = Instantiate(
+                landing_effect,
+                legs_effects_targer.position,
+                legs_effects_targer.rotation
+            );
+
+            effect.SetActive(false);
+            landingEffectPool.Add(effect);
+        }
+
+        // Перемещаем эффект к месту приземления
+        effect.transform.position = legs_effects_targer.position;
+        effect.transform.rotation = legs_effects_targer.rotation;
+
+        // Активируем
+        effect.SetActive(true);
+
+        // Через 2 секунды возвращаем в пул
+        StartCoroutine(ReturnLandingEffect(effect));
+    }
+
+    private IEnumerator ReturnLandingEffect(GameObject effect)
+    {
+        yield return new WaitForSeconds(2f);
+
+        if (effect != null)
+            effect.SetActive(false);
+    }
 
     [ClientRpc]
     public void JumpingRpc()
@@ -3200,18 +3270,19 @@ public class PlayerScript : NetworkBehaviour
 
     private void ChangeMainWeaponLocal(string oldPath, string newPath)
     {
-        if (mainActiveWeapon != null) mainActiveWeapon.gameObject.SetActive(false);
-
-        GameObject weaponLocalPrefabResource = Resources.Load<GameObject>(newPath + "_Local");
-
-        GameObject weaponLocalPrefab = Instantiate(weaponLocalPrefabResource, mainWeaponAnimator.transform);
-
-        if (weaponLocalPrefab != null)
+        if (!cachedLocalWeapons.TryGetValue(newPath, out GunComponent mainWeaponHolder) || mainWeaponHolder == null)
         {
-            SetLayerRecursively(weaponLocalPrefab, isLocalPlayer ? LayerMask.NameToLayer("Default") : invisibleLayer);
+            GameObject prefab = LoadWeaponPrefabCached(newPath + "_Local");
+            GameObject instance = Instantiate(prefab, mainWeaponAnimator.transform);
+            SetLayerRecursively(instance, isLocalPlayer ? LayerMask.NameToLayer("Default") : invisibleLayer);
+            mainWeaponHolder = instance.GetComponent<GunComponent>();
+            cachedLocalWeapons[newPath] = mainWeaponHolder;
+        }
+        else
+        {
+            mainWeaponHolder.gameObject.SetActive(true);
         }
 
-        GunComponent mainWeaponHolder = weaponLocalPrefab?.GetComponent<GunComponent>();
         if (mainWeaponHolder != null)
         {
             if (mainWeaponUI != null && mainWeaponHolder.gun != null)
@@ -3256,7 +3327,8 @@ public class PlayerScript : NetworkBehaviour
         {
             GunComponentGlobal gunComponentGlobal = weaponGlobalPrefab.GetComponent<GunComponentGlobal>();
             playerPerson.BodySpine.GetComponent<Animator>().runtimeAnimatorController = gunComponentGlobal.armsAnimation.runtimeAnimatorController;
-            playerPerson.BodySpine.GetComponent<Animator>().SetTrigger("Start");
+            playerPerson.BodySpine.GetComponent<Animator>().SetTrigger("Start"); 
+
             GameObject globalGun = Instantiate(gunComponentGlobal.FakeGun, playerPerson.gunHolder);
             if (isLocalPlayer)
             {
@@ -3929,4 +4001,20 @@ public class PlayerScript : NetworkBehaviour
             SetLayerRecursively(child.gameObject, newLayer);
         }
     }
+
+    private void OnDestroy()
+{
+    StopAllCoroutines();
+    CancelInvoke();
+
+    foreach (GameObject effect in landingEffectPool)
+    {
+        if (effect != null)
+            Destroy(effect);
+    }
+
+    landingEffectPool.Clear();
+    cachedLocalWeapons.Clear();
+    cachedGlobalWeapons.Clear();
+}
 }

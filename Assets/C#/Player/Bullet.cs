@@ -209,6 +209,7 @@ public class Bullet : NetworkBehaviour
         ExplosionHandler.ProcessExplosion(transform.position, owner, explosionData);
     }
 
+
     [Server]
     private void HandleDefaultImpact(Vector3 point, Vector3 normal)
     {
